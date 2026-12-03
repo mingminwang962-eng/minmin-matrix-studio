@@ -43,8 +43,8 @@ jobs:
         env:
           STUDIO_TEST_URL: http://127.0.0.1:4328/cards/
         run: |
-          mkdir -p .ci-results
-          npm run preview --prefix app -- --port 4328 --base=/cards/ > .ci-results/preview.log 2>&1 &
+          mkdir -p ci-results
+          npm run preview --prefix app -- --port 4328 --base=/cards/ > ci-results/preview.log 2>&1 &
           preview_pid=$!
           trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
           for attempt in $(seq 1 30); do
@@ -53,10 +53,10 @@ jobs:
           done
           npm run test:browser --prefix app
       - name: Record the exact build
-        run: node scripts/verify-release-state.mjs --build-report .ci-results/build.json
+        run: node scripts/verify-release-state.mjs --build-report ci-results/build.json
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: matrix-check-${{ github.run_id }}-${{ github.run_attempt }}
-          path: .ci-results/
+          path: ci-results/
           retention-days: 14
           if-no-files-found: error
