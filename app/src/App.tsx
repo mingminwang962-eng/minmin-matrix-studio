@@ -106,7 +106,7 @@ function clampCardScale(value: number) {
 const BACKGROUNDS: Background[] = [
   ...generatedBackgrounds.map(item => ({ ...item, origin: "minmin" as const })),
 ].map(item => ({ ...item, src: `${import.meta.env.BASE_URL}${item.src.replace(/^\//, "")}` }));
-const BACKGROUND_CATEGORIES = ["Ins生活", "Clean Girl", "欧式空间", "高级餐厅", "高级职场", "混合场景", "早期选景稿", "女性都市", "商务建筑", "办公空间", "酒店休闲", "海滨湖景", "城市街景", "咖啡餐饮", "艺术书店", "自然庭园", "城市夜景", "雪山雪景", "汽车游艇"];
+const BACKGROUND_CATEGORIES = ["Ins生活", "Clean Girl", "欧式空间", "高级餐厅", "高级职场", "混合场景", "早期选景稿", "女性都市", "商务建筑", "办公空间", "酒店休闲", "海滨湖景", "城市街景", "咖啡餐饮", "艺术书店", "自然庭园", "城市夜景", "雪山雪景", "汽车游艇", "运动休闲", "旅行交通"];
 
 function localDate() {
   const now = new Date();
@@ -201,7 +201,7 @@ export default function App() {
   const [dim, setDim] = useState(0);
   const [cardScale, setCardScale] = useState(90);
   const [bodySize, setBodySize] = useState(28);
-  const [cardOpacity, setCardOpacity] = useState(100);
+  const [cardOpacity, setCardOpacity] = useState(88);
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [isDownloading, setIsDownloading] = useState(false);
   const [loadError, setLoadError] = useState("");

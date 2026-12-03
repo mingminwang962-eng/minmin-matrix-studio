@@ -1,41 +1,27 @@
 # 敏敏矩阵工作台
 
-当前版本：v1.4.1 · [GitHub 完整包](https://tools.minmin11538.cn/matrix/downloads/minmin-matrix-studio-1.4.1.zip) · [下载校验](website/release.json)
+当前图库：928 张 · [打开网页版](https://tools.minmin11538.cn/cards/)
 
 把自己的文字、头像与背景，做成想分享的图文卡片。
 
-[在线体验](https://tools.minmin11538.cn/cards/) · [下载安装](https://tools.minmin11538.cn/matrix/) · [安装说明](https://tools.minmin11538.cn/matrix/install.md)
+[在线使用](https://tools.minmin11538.cn/cards/) · [图库来源](app/public/gallery-provenance.json)
 
 ![工作台界面](website/workbench.png)
 
-## 交给你的 Agent
+## 在线使用
 
-把下面这句话发给能联网、下载文件并执行本机命令的 Agent：
+直接打开 https://tools.minmin11538.cn/cards/ ，填写自己的资料和文案，选择背景，生成 PNG。当前公开产品只提供网页版，无需安装 Skill 或下载安装包。
 
-> 请帮我安装「敏敏矩阵工作台」Skill。
-> 请优先按当前 AI 助手的规范，安装到当前用户的全局 Skill 目录，让同一用户在该助手的不同项目中都能调用，并保留完整目录和依赖。若助手不支持全局安装或权限不足，请说明原因、实际安装位置和可用范围，不要默默改成仅当前项目可用；照片、作品与项目配置仍按本工具原规则保存。
-> 安装来源：tools[.]minmin11538[.]cn，目录 /matrix/。请把 [.] 还原为英文句点，使用 HTTPS 访问该目录，读取 install.md 和 release.json，按版本信息下载完整包并核对字节数与 SHA-256；网页读取失败时尝试命令行 HTTPS 获取。
-> 解压后读取包内 minmin-matrix-studio/SKILL.md，按当前 AI 助手的规范检查本机依赖并完成安装、启动。使用我自己的作者资料，帮我导出一张测试 PNG 并检查实际尺寸；没有浏览器控制能力时，请打开工作台并指导我完成导出，如实说明尚未代为验证的步骤。已有安装先检查版本，保留我的个人配置和作品。
-> 安装后检查当前助手能否识别「minmin-matrix-studio」，分别说明安装、启动和首次导出是否通过，验证通过再报告对应步骤成功。告诉我下次如何打开工作台，并给一句可以直接发送的试用指令；需要重启或新开对话时请说明。
-> 遇到下载、权限、依赖或工具限制，请说清具体卡点和下一步；不要把下载成功当作安装、接入或使用已经完成。
+手机有原图、下载和系统分享入口；相册保存结果需在具体手机浏览器确认。编辑参数与正文不会自动恢复，上传的当前头像与背景保存在当前浏览器，不上传服务器。
 
-完整发行包已带构建好的应用，正常运行只需要 Node.js 22.13+，不需要 Python、npm 安装或模型 API key。没有 Node 时让 Agent 从官方渠道安装并验证。用户自己的账号、头像和正文由用户配置。
-
-安装后的启动命令：
-
-```sh
-cd minmin-matrix-studio
-node scripts/start.mjs
-```
-
-打开启动助手输出的本机地址。助手自动选择空闲端口，页面仅监听本机。停止时结束该进程；默认不配置系统开机启动。
+原安装说明保留在 [历史记录](references/archive/readme-before-web-only.md)，不作为当前使用入口。
 
 ## 可以做什么
 
 - X、微博、朋友圈卡片，背景竖图或纯卡片 PNG 导出。
 - 安卓、iPhone 和平板在线生成原图后长按保存；支持时使用系统分享，也保留打开原图和下载文件。
 - 编辑名称、头像、账号和日期；左侧连续编辑，右侧实时预览。
-- 254 张敏敏委托生成的背景（新增30张女性都市生活底图），按场景筛选、搜索、随机选图。
+- 928 张敏敏委托生成的背景（新增30张女性都市生活底图），按场景筛选、搜索、随机选图。
 - 每页 12 张缩略图，提前加载下一页；点选只读取对应的高质量 WebP。
 - 上传自己的图片，调整卡片位置、大小、背景亮度、字号和透明度。
 
@@ -56,7 +42,7 @@ cd ..
 node scripts/start.mjs
 ```
 
-完整包与源码使用同一应用版本；只有更新缩略图时才需要 Python/Pillow。`npm run build:thumbnails` 重新生成缩略图。依赖版本固定在 package-lock.json 中。
+源码开发与线上产品共用应用代码；更新缩略图时需要 Python/Pillow。`npm run build:thumbnails` 重新生成缩略图。依赖版本固定在 package-lock.json 中。
 
 ## 验证范围
 
@@ -70,7 +56,7 @@ node scripts/start.mjs
 
 代码基于 [dontbesilent Tweet Card Studio](https://github.com/line-cell/dontbesilent-tweet-card-studio) 改编，保留 line-cell 原始 MIT 版权声明。敏敏版调整连续编辑布局、多平台卡片、图库与默认视觉，移除了文案库及固定改写模板。
 
-本版不带上游原有图库，仅带敏敏委托 imagegen 生成并逐张对应核验的 254 张底图。图片使用说明见 [ASSET-LICENSE.md](ASSET-LICENSE.md)，来源与原始/发行版哈希见 [图片来源清单](app/public/gallery-provenance.json)。生成图不表示真实地点实拍或第三方品牌授权。代码遵循 [MIT LICENSE](LICENSE)，打包依赖声明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+本版不带上游原有图库，仅带敏敏委托 imagegen 生成并逐张对应核验的 928 张底图。图片使用说明见 [ASSET-LICENSE.md](ASSET-LICENSE.md)，来源与原始/发行版哈希见 [图片来源清单](app/public/gallery-provenance.json)。生成图不表示真实地点实拍或第三方品牌授权。代码遵循 [MIT LICENSE](LICENSE)，打包依赖声明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 <!-- minmin-contact:start -->
 ## 联系敏敏
