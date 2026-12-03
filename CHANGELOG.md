@@ -4,6 +4,13 @@
 
 # 更新说明
 
+## [1.5.2](https://github.com/mingminwang962-eng/minmin-matrix-studio/compare/v1.5.1...v1.5.2) (2026-12-03)
+
+
+### Bug Fixes
+
+* derive gallery facts and formalize web publishing ([79b2035](https://github.com/mingminwang962-eng/minmin-matrix-studio/commit/79b203538b3e90fc2516c2f98687a1e48e65b5dd))
+
 ## [1.5.1](https://github.com/mingminwang962-eng/minmin-matrix-studio/compare/v1.5.0...v1.5.1) (2026-12-03)
 
 
