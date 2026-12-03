@@ -27,7 +27,8 @@ jobs:
         run: npm ci --prefix app
       - name: Verify release metadata and gallery
         run: |
-          node --test scripts/tests/release-state.test.mjs
+          node --test scripts/tests/release-state.test.mjs scripts/tests/product-facts.test.mjs
+          node scripts/sync-product-facts.mjs --check
           node scripts/verify-release-state.mjs
       - name: Test and build the online application
         env:

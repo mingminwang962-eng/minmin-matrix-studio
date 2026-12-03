@@ -50,7 +50,7 @@ node scripts/start.mjs
 
 浏览器回归：启动工作台后，在 `app` 运行 `npx playwright install chromium webkit` 与 `npm run test:browser`；可用 `STUDIO_TEST_URL` 指向待测页面。测试覆盖窄屏、PNG 尺寸、原图、分享可用/取消/失败/不支持与电脑下载。浏览器内核与设备尺寸模拟不能替代真机长按菜单和相册验收。
 
-构建完整发行包：`python3 scripts/build_release.py`。在线版在 `app` 中用 `VITE_ONLINE_DEMO=1 npm run build -- --base=/cards/ --outDir=../.build/online` 保留线上演示资料，分享包使用中性默认资料。在线部署需保留现有演示头像和统计脚本。
+历史安装包构建脚本保留为 `python3 scripts/build_release.py`，不用于当前网页版发布。图库事实同步及发布流程见 [更新流程](references/automation.md)。在线版在 `app` 中用 `VITE_ONLINE_DEMO=1 npm run build -- --base=/cards/ --outDir=../.build/online` 保留线上演示资料，分享包使用中性默认资料。在线部署需保留现有演示头像和统计脚本。
 
 ## 来源与许可
 

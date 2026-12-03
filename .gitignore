@@ -5,3 +5,6 @@ website/downloads/
 .DS_Store
 *.log
 .build/
+
+# Derived public facts are generated from VERSION and the gallery at build time.
+app/public/product-facts.json
