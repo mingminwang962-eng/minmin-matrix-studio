@@ -4,6 +4,13 @@
 
 # 更新说明
 
+## [1.5.3](https://github.com/mingminwang962-eng/minmin-matrix-studio/compare/v1.5.2...v1.5.3) (2026-12-03)
+
+
+### Bug Fixes
+
+* default the canvas to 9:16 portrait ([6cb742e](https://github.com/mingminwang962-eng/minmin-matrix-studio/commit/6cb742e4038b803abdd0c26123aed29242f9bba4))
+
 ## [1.5.2](https://github.com/mingminwang962-eng/minmin-matrix-studio/compare/v1.5.1...v1.5.2) (2026-12-03)
 
 
