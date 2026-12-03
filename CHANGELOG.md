@@ -4,6 +4,15 @@
 
 # 更新说明
 
+## [1.5.1](https://github.com/mingminwang962-eng/minmin-matrix-studio/compare/v1.5.0...v1.5.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **ci:** connect matrix checks and release planning ([23048c7](https://github.com/mingminwang962-eng/minmin-matrix-studio/commit/23048c76c8880ef8b13ab3a09c409dbafded6aa0))
+* **ci:** pin the supported Ubuntu browser environment ([316c4be](https://github.com/mingminwang962-eng/minmin-matrix-studio/commit/316c4be1fc665b61a950dd9b00d8970cf8c9858e))
+* **ci:** publish the build verification receipt from a visible directory ([8da6260](https://github.com/mingminwang962-eng/minmin-matrix-studio/commit/8da626008ee43cca9b5904c4d545ed7e0850d2ab))
+
 ## v1.4.1 · 2026-11-03
 
 - 修复 Safari/WebKit 首次导出漏掉背景和头像的问题，导出前完成预渲染。
