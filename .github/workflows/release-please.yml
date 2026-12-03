@@ -1,0 +1,55 @@
+name: Matrix release planning
+on:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Main commit already checked by minmin-update
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: matrix-release-planning
+  cancel-in-progress: false
+jobs:
+  target:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require the checked main commit
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+        run: |
+          test "$GITHUB_REF" = refs/heads/main
+          test "$EXPECTED_SHA" = "$GITHUB_SHA"
+  checks:
+    needs: target
+    uses: ./.github/workflows/reusable-matrix-check.yml
+    with:
+      checkout_ref: ${{ inputs.expected_sha }}
+  release-pr:
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Ensure main has not moved since validation
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+        run: |
+          actual_sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          test "$actual_sha" = "$EXPECTED_SHA"
+      - uses: googleapis/release-please-action@5c625bfb5d1ff62eadeeb3772007f7f66fdcf071 # v4
+        id: release
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+          target-branch: main
+          skip-github-release: true
+      - name: Record the release pull request
+        env:
+          RELEASE_PRS: ${{ steps.release.outputs.prs }}
+        run: |
+          printf '%s\n' "$RELEASE_PRS" >> "$GITHUB_STEP_SUMMARY"

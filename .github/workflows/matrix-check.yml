@@ -1,0 +1,21 @@
+name: Matrix checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      checkout_ref:
+        description: Exact commit to validate; blank uses the workflow commit
+        required: false
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: matrix-check-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+jobs:
+  checks:
+    uses: ./.github/workflows/reusable-matrix-check.yml
+    with:
+      checkout_ref: ${{ inputs.checkout_ref || github.event.pull_request.head.sha || github.sha }}
