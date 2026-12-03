@@ -31,13 +31,14 @@ for (const engine of engines) {
       page.on('pageerror', error => errors.push(error.message));
       page.on('download', download => downloads.push(download));
       await page.goto(url, { waitUntil: 'domcontentloaded' });
+      assert.match(await page.locator('.artboard').getAttribute('class'), /canvas-tall/, 'fresh pages default to 9:16');
       await page.getByRole('textbox', { name: '卡片文案' }).fill('手机导出测试。\n原图保存、取消分享及失败回退。');
       await page.locator('.preview-footer .download-button').click();
       const dialog = page.getByRole('dialog', { name: '保存图片', exact: true });
       await dialog.waitFor({ timeout: 30000 });
       const img = dialog.getByAltText('可长按保存的 PNG 原图');
       await img.evaluate(image => image.decode());
-      assert.deepEqual(await img.evaluate(image => [image.naturalWidth, image.naturalHeight]), [1080, 1440]);
+      assert.deepEqual(await img.evaluate(image => [image.naturalWidth, image.naturalHeight]), [1080, 1920]);
       assert.equal(downloads.length, 0, 'mobile generation must not force a file download');
       const bounds = await dialog.boundingBox();
       assert(bounds.x >= 0 && bounds.x + bounds.width <= 321, 'save dialog fits a 320px screen');
@@ -48,7 +49,7 @@ for (const engine of engines) {
         await share.click();
         const expected = { success: '已交给系统处理', cancel: '已取消分享', failure: '系统分享暂不可用' }[mode];
         await page.waitForFunction(expected => document.querySelector('.image-save-notice')?.textContent.includes(expected), expected);
-        assert.deepEqual(await page.evaluate(() => window.sharedImage), { count: 1, type: 'image/png', width: 1080, height: 1440 });
+        assert.deepEqual(await page.evaluate(() => window.sharedImage), { count: 1, type: 'image/png', width: 1080, height: 1920 });
         assert.equal(await page.evaluate(() => window.shareActivation), true, 'sharing starts inside the click activation');
         assert(await img.isVisible(), 'original remains after share result');
       } else assert.equal(await share.count(), 0, 'unsupported sharing falls back to the original image');
@@ -102,7 +103,7 @@ for (const engine of engines) {
     await page.goto(url, { waitUntil: 'domcontentloaded' });
     await page.getByRole('textbox', { name: '卡片文案' }).fill('电脑下载和尺寸回归测试。');
     for (const [shape, height] of [['3:4', 1440], ['9:16', 1920]]) {
-      if (shape === '9:16') await page.getByRole('button', { name: /9:16/ }).click();
+      await page.getByRole('button', { name: new RegExp(shape) }).click();
       const saved = page.waitForEvent('download');
       await page.locator('.preview-footer .download-button').click();
       const png = await readFile(await (await saved).path());

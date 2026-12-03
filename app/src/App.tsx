@@ -183,7 +183,7 @@ export default function App() {
   const [activeTool, setActiveTool] = useState("author");
   const [editedText, setEditedText] = useState("");
   const [outputMode, setOutputMode] = useState<"douyin" | "card">("douyin");
-  const [canvasAspect, setCanvasAspect] = useState<"portrait" | "tall">("portrait");
+  const [canvasAspect, setCanvasAspect] = useState<"portrait" | "tall">("tall");
   const [cardPlatform, setCardPlatform] = useState<CardPlatform>("x");
   const [orientation, setOrientation] = useState<"portrait" | "landscape">("portrait");
   const [cardTheme, setCardTheme] = useState<"light" | "dark">("light");
