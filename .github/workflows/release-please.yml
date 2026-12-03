@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   target:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Require the checked main commit
         env:
@@ -28,7 +28,7 @@ jobs:
       checkout_ref: ${{ inputs.expected_sha }}
   release-pr:
     needs: checks
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       contents: write
